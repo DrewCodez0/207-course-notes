@@ -1,4 +1,6 @@
 import java.awt.FlowLayout;
+import java.awt.GridLayout;
+import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -32,14 +34,25 @@ public class RegistrationForm {
    * @return the form's root panel
    */
   public static JPanel buildForm() {
-    JPanel panel = new JPanel(new FlowLayout());
-    panel.add(new JLabel("First name:"));
-    panel.add(new JTextField(12));
-    panel.add(new JLabel("Last name:"));
-    panel.add(new JTextField(12));
-    panel.add(new JButton("Submit"));
-    panel.add(new JButton("Cancel"));
-    return panel;
+    JPanel form = new JPanel(new GridLayout(3, 1));
+    form.setBorder(BorderFactory.createEmptyBorder(10, 15, 5, 15));
+
+    JPanel firstNameRow = new JPanel(new FlowLayout(FlowLayout.LEADING, 5, 2));
+    firstNameRow.add(new JLabel("First name:"));
+    firstNameRow.add(new JTextField(12));
+
+    JPanel lastNameRow = new JPanel(new FlowLayout(FlowLayout.LEADING, 5, 2));
+    lastNameRow.add(new JLabel("Last name:"));
+    lastNameRow.add(new JTextField(12));
+
+    JPanel buttonRow = new JPanel(new FlowLayout(FlowLayout.CENTER, 5, 2));
+    buttonRow.add(new JButton("Submit"));
+    buttonRow.add(new JButton("Cancel"));
+
+    form.add(firstNameRow);
+    form.add(lastNameRow);
+    form.add(buttonRow);
+    return form;
   }
 
   /** Shows the form in a window so you can compare it with the target picture. */
